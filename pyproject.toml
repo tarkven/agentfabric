@@ -16,7 +16,7 @@ classifiers = [
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
 ]
-urls = { Homepage = "https://github.com/Ishaan-Sharma-tech/agentfabric", Repository = "https://github.com/Ishaan-Sharma-tech/agentfabric.git" }
+urls = { Homepage = "https://github.com/tarkven/agentfabric", Repository = "https://github.com/tarkven/agentfabric.git" }
 dependencies = [
     "pydantic>=2.6.0",
     "pyyaml>=6.0.1",

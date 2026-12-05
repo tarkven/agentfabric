@@ -30,7 +30,7 @@ BUILTIN_REGISTRY_CATALOG = [
         "author": "AgentFabric Team",
         "tags": ["news", "tech", "builtin"],
         "downloads": 1250,
-        "repository": "https://github.com/Ishaan-Sharma-tech/agentfabric"
+        "repository": "https://github.com/tarkven/agentfabric"
     },
     {
         "name": "agent-fabric-plugin-github",
@@ -40,7 +40,7 @@ BUILTIN_REGISTRY_CATALOG = [
         "author": "AgentFabric Team",
         "tags": ["developer", "code", "github"],
         "downloads": 980,
-        "repository": "https://github.com/Ishaan-Sharma-tech/agentfabric"
+        "repository": "https://github.com/tarkven/agentfabric"
     },
     {
         "name": "agent-fabric-plugin-gmail",
