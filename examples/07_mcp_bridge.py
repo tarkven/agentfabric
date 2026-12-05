@@ -3,7 +3,6 @@
 """
 import asyncio
 from agent_fabric.mcp.server import MCPServer
-from agent_fabric.mcp.manager import mcp_manager
 
 async def main():
     server = MCPServer()

@@ -1,11 +1,10 @@
 import pytest
-import asyncio
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from agent_fabric.core.config import AgentFabricSettings, load_settings, DEFAULT_AGENTFABRIC_DIR
-from agent_fabric.core.models import Event, AgentConfig, MemoryRecord
+from agent_fabric.core.config import load_settings
+from agent_fabric.core.models import Event
 from agent_fabric.core.events import EventBus
-from agent_fabric.core.permissions import Capability, check_permission
+from agent_fabric.core.permissions import Capability
 from agent_fabric.core.workspace import Workspace
 
 

@@ -1,16 +1,10 @@
-import os
 import pytest
-import asyncio
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch, MagicMock
-from agent_fabric.core.models import MemoryRecord
 from agent_fabric.core.permissions import Capability, AgentFabricPermissionError
 from agent_fabric.core.events import event_bus
 from agent_fabric.core.config import settings
-from agent_fabric.core.workspace import Workspace
-from agent_fabric.memory.sqlite_store import SQLiteMemoryStore
-from agent_fabric.memory.fts_search import SQLiteFTSSearcher
 from agent_fabric.memory.knowledge_graph import KnowledgeGraph
 from agent_fabric.memory.engine import MemoryEngine
 from agent_fabric.tools.decorator import tool
@@ -36,7 +30,7 @@ async def test_memory_engine_and_fts():
             )
             
             # 2. Store another memory
-            m2_id = await engine.store(
+            await engine.store(
                 text="The SQLite database contains adjacency tables for the Knowledge Graph.",
                 tags=["graph", "sqlite"]
             )

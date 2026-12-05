@@ -1,9 +1,8 @@
 import pytest
-import asyncio
-from unittest.mock import AsyncMock, patch, MagicMock
+from unittest.mock import patch, MagicMock
 from fastapi.testclient import TestClient
 
-from agent_fabric.pipelines.dag import Pipeline, PipelineNode, PipelineEdge, validate_dag
+from agent_fabric.pipelines.dag import Pipeline, PipelineNode, validate_dag
 from agent_fabric.pipelines.executor import PipelineExecutor, resolve_interpolation
 from agent_fabric.pipelines.yaml import load_pipeline_from_yaml
 from agent_fabric.server.app import create_app

@@ -3,7 +3,6 @@ import pytest
 from unittest.mock import MagicMock
 import agent_fabric.tools.builtin  # noqa
 from agent_fabric.mcp.server import MCPServer
-from agent_fabric.mcp.client import MCPClient
 from agent_fabric.mcp.manager import mcp_manager
 from agent_fabric.adapters.langgraph_adapter import LangGraphAdapter
 from agent_fabric.adapters.crewai_adapter import CrewAIAdapter

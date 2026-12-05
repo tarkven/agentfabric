@@ -1,19 +1,14 @@
-import os
 import pytest
-import asyncio
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch, MagicMock, AsyncMock
 from agent_fabric.core.config import settings
 from agent_fabric.core.models import Event
 from agent_fabric.core.events import event_bus
-from agent_fabric.core.workspace import Workspace
-from agent_fabric.runtime.agent import Agent, AgentResult
+from agent_fabric.runtime.agent import Agent
 from agent_fabric.runtime.enhance import enhance
-from agent_fabric.runtime.runtime import Runtime
 from agent_fabric.observability.event_store import event_store
 from agent_fabric.providers.openai import OpenAIProvider
-from agent_fabric.providers.ollama import OllamaProvider
 
 
 @pytest.mark.asyncio

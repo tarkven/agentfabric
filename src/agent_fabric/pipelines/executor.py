@@ -129,7 +129,7 @@ class PipelineExecutor:
                     delay = node.retry_policy.delay if node.retry_policy else 1.0
                     backoff = node.retry_policy.backoff_factor if node.retry_policy else 2.0
                     
-                    last_exc = None
+                    last_exc: Optional[Exception] = None
                     while retries <= max_retries:
                         try:
                             if node.timeout:
@@ -164,7 +164,9 @@ class PipelineExecutor:
                         workspace=workspace.name,
                         data={"run_id": run_record.run_id, "node_id": node.id, "error": str(last_exc)}
                     ))
-                    raise last_exc
+                    if last_exc is not None:
+                        raise last_exc
+                    raise RuntimeError(f"Node '{node.id}' failed without an exception.")
 
                 results = await asyncio.gather(*[_run_single_node(n) for n in ready_nodes], return_exceptions=True)
                 

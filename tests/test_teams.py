@@ -1,14 +1,10 @@
 import pytest
-import asyncio
 from unittest.mock import AsyncMock, patch, MagicMock
-from tempfile import TemporaryDirectory
-from pathlib import Path
 from fastapi.testclient import TestClient
 
-from agent_fabric.core.config import settings
 from agent_fabric.runtime.agent import Agent
-from agent_fabric.runtime.mailbox import Mailbox, AgentMessage
-from agent_fabric.runtime.team import Team, TeamResult, SequentialStrategy, ParallelStrategy, SupervisorStrategy
+from agent_fabric.runtime.mailbox import Mailbox
+from agent_fabric.runtime.team import Team, ParallelStrategy
 from agent_fabric.server.app import create_app
 
 @pytest.fixture(autouse=True)

@@ -2,7 +2,7 @@
 04_dag_pipeline.py — Workflow DAG pipeline execution.
 """
 import asyncio
-from agent_fabric.pipelines.dag import Pipeline, PipelineNode, PipelineEdge
+from agent_fabric.pipelines.dag import Pipeline, PipelineNode
 from agent_fabric.pipelines.executor import PipelineExecutor
 
 async def main():

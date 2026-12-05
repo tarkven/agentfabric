@@ -1,12 +1,11 @@
 import os
 import pytest
-import asyncio
 from unittest.mock import AsyncMock, patch, MagicMock
 from pydantic import SecretStr
 from agent_fabric.core.config import settings
 from agent_fabric.runtime.agent import Agent
 from agent_fabric.runtime.team import Team
-from agent_fabric.pipelines.dag import Pipeline, PipelineNode, PipelineEdge
+from agent_fabric.pipelines.dag import Pipeline, PipelineNode
 from agent_fabric.pipelines.executor import PipelineExecutor
 from agent_fabric.scheduler.scheduler import Schedule, SchedulerEngine
 from agent_fabric.memory.sqlite_store import SQLiteMemoryStore

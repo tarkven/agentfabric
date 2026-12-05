@@ -97,7 +97,7 @@ class ParallelStrategy:
         combined_snippets = []
         
         for agent, res in zip(agents, results):
-            if isinstance(res, Exception):
+            if isinstance(res, BaseException):
                 err_msg = f"Error executing agent '{agent.name}': {res}"
                 outputs[agent.name] = err_msg
                 combined_snippets.append(f"### Agent: {agent.name}\n{err_msg}")

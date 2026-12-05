@@ -2,7 +2,6 @@ import pytest
 from unittest.mock import AsyncMock, patch, MagicMock
 from fastapi.testclient import TestClient
 
-from agent_fabric.plugins.manifest import PluginManifest
 from agent_fabric.plugins.manager import plugin_manager
 from agent_fabric.plugins.loader import load_plugin_manifest
 from agent_fabric.adapters.generic import GenericAgentAdapter

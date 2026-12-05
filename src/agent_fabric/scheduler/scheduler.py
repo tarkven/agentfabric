@@ -147,8 +147,9 @@ class SchedulerEngine:
                 if target_event_type == "*" or event.event_type == target_event_type:
                     await self.execute_target(schedule)
                     
-            unsub = event_bus.subscribe(target_event_type or "*", _on_event_triggered)
-            self._event_unsubscribers[schedule.id] = unsub
+            ev_type = target_event_type or "*"
+            event_bus.subscribe(ev_type, _on_event_triggered)
+            self._event_unsubscribers[schedule.id] = lambda: event_bus.unsubscribe(ev_type, _on_event_triggered)
 
     async def execute_target(self, schedule: Schedule) -> Any:
         """Executes the target workload (agent, team, pipeline, tool) for a schedule."""

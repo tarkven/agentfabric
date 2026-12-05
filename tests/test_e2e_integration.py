@@ -1,10 +1,9 @@
 import pytest
-import asyncio
-from unittest.mock import patch, MagicMock, AsyncMock
+from unittest.mock import AsyncMock
 from agent_fabric.runtime.agent import Agent
 from agent_fabric.adapters.generic import GenericAgentAdapter
 from agent_fabric.runtime.team import Team
-from agent_fabric.pipelines.dag import Pipeline, PipelineNode, PipelineEdge
+from agent_fabric.pipelines.dag import Pipeline, PipelineNode
 from agent_fabric.pipelines.executor import PipelineExecutor
 from agent_fabric.scheduler.scheduler import Schedule, SchedulerEngine
 from agent_fabric.plugins.manifest import PluginManifest

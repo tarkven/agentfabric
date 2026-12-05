@@ -1,8 +1,7 @@
-import os
 import pytest
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from unittest.mock import patch, MagicMock, AsyncMock
+from unittest.mock import patch
 from fastapi.testclient import TestClient
 from typer.testing import CliRunner
 

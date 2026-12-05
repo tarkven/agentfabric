@@ -2,7 +2,7 @@ import json
 import asyncio
 import uvicorn
 import typer
-from typing import Optional
+from typing import Optional, Dict, Any
 from rich.console import Console
 from rich.table import Table
 from rich.panel import Panel
@@ -194,6 +194,7 @@ def schedule_create(
     event_type: Optional[str] = typer.Option(None, "--event", "-e", help="Event trigger type.")
 ):
     """Create a new recurring interval or reactive event-based schedule."""
+    trig_cfg: Dict[str, Any]
     if interval is not None:
         trig_type = "interval"
         trig_cfg = {"seconds": interval}
@@ -371,7 +372,7 @@ def registry_publish_cmd(
     description: str = typer.Option("", "--desc", "-d", help="Package description.")
 ):
     """Publish or update a package in the local registry catalog."""
-    pkg = PackageMetadata(name=name, description=description, author="Local Developer")
+    pkg = PackageMetadata(name=name, type="plugin", description=description, author="Local Developer")
     registry_catalog.register_package(pkg)
     console.print(f"[bold green]Successfully published '{name}' to registry catalog.[/bold green]")
 

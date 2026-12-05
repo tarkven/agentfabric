@@ -1,6 +1,5 @@
 import pytest
 import asyncio
-import time
 from unittest.mock import AsyncMock, patch, MagicMock
 from fastapi.testclient import TestClient
 
